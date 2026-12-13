@@ -1,0 +1,45 @@
+# Behaviour battery protocol, committed before any run (software track).
+# Software results can only show 'does more than its code says'. They are NOT evidence of ingress.
+id: battery-01-untrained-behaviours
+version: 1.0
+adapted_from: Biswas, Manicka, Hoel & Levin (2021) iScience 24(3):102131, doi 10.1016/j.isci.2021.102131 (memory types in untrained networks; configuration-model random controls). Habituation and sensitization criteria follow the classic behavioural literature (recalled, unverified).
+model: stage0 reduced phase model of 74HC14 RC oscillators (rotating frame at f0 = 1500 Hz), dt = 1 ms, no training of the network
+substrates: [cube8, fire24, earth24, air48, random24-a..e (5 degree-3 draws, uniform links)]
+nulls:
+  uncoupled: same cells, same stimulus and response cells, no links
+  shuffled: per individual, a degree-preserving random rewiring of the substrate (connected double-edge swaps) with its link weights shuffled across links (a configuration model, as in Biswas et al.)
+individuals: 32 parameter draws per substrate (frequency spread eps_sd 0.005), 4 noise trials each; statistics on individual means (n = 32)
+common_random_numbers: same initial phases, noise and drive phases across conditions within a run
+regimes:
+  R1_page: {K: 20, noise: 0.25}
+  R2_strong: {K: 150, noise: 0.25}
+  R3_strong_noisy: {K: 150, noise: 2.0}
+io:
+  stimulus_cells: s1 = first cell of the substrate's farthest pair; s2 = lowest-index neighbour of s1
+  response_cells: all cells at the maximum graph distance from s1
+  drive: audio-band tone injected at a stimulus cell, term A*sin(phi_c - theta_cell); channel 0 at +2 Hz from f0, channel 1 at -3 Hz from f0
+  amplitudes_rad_per_s: {weak: 30, test: 80, strong: 250, kick: 300}
+metrics:
+  R(window, channel): mean over response cells of |time-average of exp(i(theta_r - phi_channel))| (phase-locking value, 0..1)
+  V(window): mean over response cells of (observed phase velocity - own natural detuning), rad/s
+protocols:
+  HAB: baseline 2 s; 12 x [channel-0 test tone at s1, 1 s on, 1 s off]; 3 s rest; test A (w13); novel strong tone ch1 at s2 1 s; 1 s; test A (w14, dishabituation); 20 s rest; test A (w15, recovery)
+  SENS: for delay d in {0.2, 2, 10} s: sensitized = strong ch1 at s2 for 1 s, gap d, weak ch0 probe at s1 for 1 s; control = same without the strong tone
+  COND: US = strong ch0 at s1, CS = weak ch1 at s2. pretest CS; 8 trials every 3 s: paired (CS+US together 1 s), unpaired (US then CS 1.5 s later), CS-alone; then CS-alone tests 0.5, 5 and 20 s after training
+  ANTIC: 15 kicks (50 ms, ch0 at s1) every 0.4 s then one omitted; control = same number of kicks at jittered intervals (0.2-0.6 s, fixed sequence); window 0.4 s after the last kick, 100 ms long
+indices:
+  transmission: R(w1,ch0) - R(w0,ch0) in HAB; a substrate with mean < 0.03 is reported 'does not respond' and its behaviours untestable
+  habituation: mean R(w1,w2) - mean R(w11,w12); requires recovery index R(w15) - mean R(w11,w12) > 0 (one-sample, alpha) as well
+  dishabituation (reported): R(w14) - mean R(w11,w12); habituation retention at 3 s: mean R(w1,w2) - R(w13)
+  sensitization: R_probe(sensitized) - R_probe(control) at d = 0.2 s (primary); d = 2 and 10 s give retention
+  association: R_test(paired, channel US) - R_test(unpaired, channel US) at 0.5 s (primary); must also beat CS-alone the same way; 5 and 20 s give retention; secondary: same with channel CS
+  anticipation: |V(omit) - V(base)| periodic - same for jittered (rad/s)
+criteria:
+  min_effect: {plv: 0.03, velocity: 1.0}
+  alpha: 0.05 / (number of substrate x regime x behaviour cells tested), Bonferroni
+  permutations: 20000 (sign-flip for one-sample, label shuffle for two-sample), one-sided
+  present: mean index >= min_effect AND one-sample p < alpha AND beats uncoupled null (p < alpha, Hedges g >= 0.5)
+  wiring_specific: present AND beats shuffled null (p < alpha, g >= 0.5)
+  plato_vs_random: two-sided permutation, fire24 vs earth24, and each of fire24/earth24 vs pooled random24 individuals (reported, alpha 0.05/number of comparisons)
+honesty_rule: report when a behaviour is likely a direct consequence of the model's simplicity (e.g. phase locking decaying over 1/K), not a new competence
+analysis_owner: Bruno + AI, frozen-code + seed-hash blinding; external reanalysis
