@@ -5,7 +5,8 @@
     "p": 3.815585811879432e-49,
     "n_pairs": 56,
     "significant": true,
-    "flag": true
+    "flag": true,
+    "open_minus_tin": 0.030293750000000008
   },
   "adjusted": {
     "X_minus_Y": 0.030276658236014664,
@@ -15,8 +16,14 @@
     "temp_coef": 0.0007200853568989338,
     "vbat_coef": 0.0035277838153960936,
     "significant": true,
-    "flag": true
+    "flag": true,
+    "open_minus_tin": 0.030276658236014664
   },
   "alpha": 0.025,
-  "margin": 0.02
+  "margin": 0.02,
+  "revealed": {
+    "seed": "f405459e2c2d33575fb30b5a152cf857c447b7e56112d8a3e2ead3bf0837fd2b",
+    "X_means": "open",
+    "Y_means": "tin"
+  }
 }
