@@ -1,0 +1,6 @@
+scenario,plain_flag,plain_sig,adj_flag,adj_sig,se_plain
+none,0.0,0.026,0.0,0.0,0.0005781071240321778
+tin 2 C warmer,0.0,0.788,0.0,0.039,0.0005841951800241458
+tin 5 C warmer,0.0,0.305,0.0,0.153,0.0007416479580571938
+"battery sag, unregulated, swaps at tin",0.0,0.277,0.0,0.021,0.0005925373797748323
+both (5 C + sag),0.0,0.301,0.0,0.13,0.0007377755709999637
