@@ -1,0 +1,14 @@
+abl_da_s100 16 cells, present: 0
+abl_rail_s100 16 cells, present: 0
+abl_thermal_s100 16 cells, present: 0
+abl_thresh_s100 16 cells, present: 0
+main_s1 108 cells, present: 0
+sign_s10 16 cells, present: 0
+sweep_s0.3 28 cells, present: 0
+sweep_s10 84 cells, present: 0
+sweep_s100 84 cells, present: 0
+sweep_s3 28 cells, present: 0
+sweep_s30 28 cells, present: 0
+warm_s10_t0 16 cells, present: 0
+warm_s10_t10800 16 cells, present: 0
+warm_s10_t300 16 cells, present: 0

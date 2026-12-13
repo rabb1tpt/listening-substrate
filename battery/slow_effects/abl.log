@@ -1,0 +1,34 @@
+ablation strength 100.0
+32 jobs
+abl_thermal_s100 R2_strong cube8 real 29s
+abl_thermal_s100 R2_strong cube8 uncoupled 31s
+abl_rail_s100 R2_strong cube8 real 29s
+abl_rail_s100 R2_strong cube8 uncoupled 32s
+abl_thermal_s100 R2_strong earth24 real 74s
+abl_thermal_s100 R2_strong fire24 real 75s
+abl_thermal_s100 R2_strong random24-a real 78s
+abl_thermal_s100 R2_strong random24-a uncoupled 79s
+abl_thermal_s100 R2_strong fire24 uncoupled 79s
+abl_thermal_s100 R2_strong earth24 uncoupled 79s
+abl_da_s100 R2_strong cube8 real 29s
+abl_da_s100 R2_strong cube8 uncoupled 30s
+abl_rail_s100 R2_strong fire24 real 74s
+abl_rail_s100 R2_strong fire24 uncoupled 80s
+abl_rail_s100 R2_strong earth24 real 73s
+abl_rail_s100 R2_strong random24-a real 76s
+abl_rail_s100 R2_strong earth24 uncoupled 80s
+abl_rail_s100 R2_strong random24-a uncoupled 79s
+abl_thresh_s100 R2_strong cube8 real 30s
+abl_da_s100 R2_strong fire24 real 80s
+abl_thresh_s100 R2_strong cube8 uncoupled 30s
+abl_da_s100 R2_strong fire24 uncoupled 81s
+abl_da_s100 R2_strong earth24 real 79s
+abl_da_s100 R2_strong earth24 uncoupled 80s
+abl_da_s100 R2_strong random24-a real 82s
+abl_da_s100 R2_strong random24-a uncoupled 80s
+abl_thresh_s100 R2_strong fire24 real 78s
+abl_thresh_s100 R2_strong fire24 uncoupled 76s
+abl_thresh_s100 R2_strong earth24 real 77s
+abl_thresh_s100 R2_strong earth24 uncoupled 76s
+abl_thresh_s100 R2_strong random24-a real 79s
+abl_thresh_s100 R2_strong random24-a uncoupled 76s

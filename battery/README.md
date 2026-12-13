@@ -40,3 +40,12 @@ The protocol, thresholds, simulator and frozen analysis were committed before an
 - raw/*.npz: per-run arrays (git-ignored; included in the zip)
 
 Re-run: cd battery && ../.venv/bin/python run.py 8 && ../.venv/bin/python analysis.py && ../.venv/bin/python report.py (about 12 min on 8 cores).
+
+## battery-02: slow classical effects (added 2026-12-13)
+Protocol and frozen analysis committed before any run: commit a595f11 (battery/slow_effects/protocol_slow.yaml, slowsim.py, run_slow.py, analysis_slow.py).
+- Slow effects added to each simulated cell, with a switch back to the fast-only model (slow=None reproduces battery-01 bitwise): chip self-heating plus shared board/tin warm-up and ambient drift, a load-dependent shared supply rail with ripple, three-branch dielectric absorption, and per-cell threshold and hysteresis drift. Constants are labelled [DS] datasheet-derived, [LIT] literature, or [GUESS] in slowsim.py. Sources: TI SN74HC14 datasheet (SCLS085L, RthJA 60.7 to 151.7 C/W, thresholds), Nexperia 74HC_HCT14 (DeltaICC), Vishay 40301 (dielectric absorption by dielectric), Tiwari, Electronic Design 2010 (74HC14 oscillator drift up to about 1 %/C).
+- Runs: main (s=1, all regimes, 108 cells), sweep s = 0.3, 3, 10, 30, 100 (R2; R1 and R3 at s=10 and 100), warm-up ages 0, 5 min, 3 h, alphaT sign flip, and a one-component-at-a-time ablation at s=100 (the pre-registered rule: no pass anywhere, so s=100).
+- Result: 0 of 488 cells passed the frozen rule. See results/slow_effects/slow_table.md, slow_table.csv, slow_summary.png.
+- Re-run: cd battery/slow_effects && ../../.venv/bin/python run_slow.py main 8 (then sweep, warmup, sign, ablation) && ../../.venv/bin/python analysis_slow.py && ../../.venv/bin/python report_slow.py (about 3 hours on 8 cores).
+- Limits: a phase model; how stimulus activity drives power, rail load and dielectric absorption is a guess; at large s the slow frequency shifts detune cells from the tone and transmission collapses, so those cells cannot show a behaviour in this model.
+
