@@ -1,0 +1,4 @@
+.venv/
+stage0/secrets/
+__pycache__/
+*.pyc

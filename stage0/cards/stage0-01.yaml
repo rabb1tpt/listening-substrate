@@ -1,0 +1,21 @@
+id: stage0-01-tin-vs-open
+version: 0.5-draft
+test_kind: budget medium check (tin vs open air, one unit, sequential blocks); screening only
+comparison: the same breadboard in the taped tin vs in open air, alternating in 6-hour blocks on a seeded schedule
+hypothesis: The board's hardware-minus-simulation residual differs between tin and open air.
+metric:
+  block: delayed-XOR accuracy with the frozen readout over one 6-hour block
+  residual: observed accuracy minus the board's simulation, the simulation fed the logged temperature and battery voltage
+  statistic: D = mean residual(open) - mean residual(tin), over paired neighbouring blocks
+success: two-sided test on D, alpha 0.025, AND |mean D| >= 0.02; same sign in the second half of the run
+null: mean D = 0
+validity:
+  - temperature and battery voltage logged for every block; blocks with missing logs excluded and listed
+  - swaps happen only at the fixed block boundaries, same handling each time
+  - simulation predicts held-out calibration blocks with RMS <= 0.01
+  - firmware, readout, simulation, analysis code and seed-hash equal the committed values
+mundane_prediction: D = 0 within +-0.01 once temperature and voltage are in the simulation.
+label_note: a positive result supports only 'the board departs from its simulation, and the departure depends on tin vs open air'. It cannot support live vs replay; it triggers the full plan.
+n: about 56 block pairs over about 4 weeks of 6-hour blocks; fix after the laptop power estimate
+stopping_rule: fixed n, no interim looks; every started block is a row in runs.csv
+analysis_owner: Bruno + AI, frozen-code + seed-hash blinding; external reanalysis
