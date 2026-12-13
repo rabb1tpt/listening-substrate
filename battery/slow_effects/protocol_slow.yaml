@@ -1,0 +1,28 @@
+# Slow-effects battery protocol (battery-02), committed before any slow-effect run (software track).
+# A software result can only show 'does more than its code says' or, here, what ordinary classical slow physics produces. It is NOT evidence of ingress.
+id: battery-02-slow-classical-effects
+version: 1.0
+parent: battery-01 (commit bfe005e protocol, 72c14f0 results: 0/108 passes in the fast-only phase model)
+purpose: find which untrained behaviours (habituation, sensitization, association, anticipation) appear from realistic slow classical effects alone. A hardware result must exceed this baseline before it counts as a gap.
+model: bsim.simulate (fast-only, kept as the switch slow=None, bitwise identical to battery-01) + slow_effects/slowsim.py
+slow_components:
+  thermal: per-chip self-heating (6 cells per chip, tau_chip 40 s, idle rise 0.5 C), power changes with link dissipation and injected drive power; shared board node (tau 300 s) and tin warm-up (3 C, tau 5400 s) and ambient OU drift (0.3 C, 1800 s); frequency tempco alphaT 5e-4 /C (cell spread 30%), hysteresis tempco beta_h
+  rail: shared supply node, load-dependent sag (R_out 0.5 ohm, tau 0.2 s) from cell load and Pico stimulus load, alphaV 0.010 /V, 100 Hz ripple 5 mV
+  da: dielectric absorption, 3 branches (tau 0.5, 5, 50 s), total 0.5%, driven by the cell's fractional frequency pull, feeding back as a frequency shift (adaptation sign)
+  thresh: per-cell OU threshold drift (3e-4 fractional frequency, tau 100 s) and hysteresis drift (1% coupling-gain multiplier, tau 100 s)
+  strength: s multiplies every gain converting a slow variable into dynamics (alphaT, alphaV, A_DA, sigma_th, sigma_h, beta_h). s = 0 or slow=None is the fast-only model.
+  every constant carries a [DS] / [LIT] / [GUESS] label in slowsim.py; guesses are swept through s.
+  warm-up: t_on = seconds since power-on at the start of each protocol (default 1800 s). The drive is assumed set to the measured mean frequency at protocol start (only changes since then act).
+unchanged_from_battery_01: substrates, nulls (uncoupled, shuffled), individuals 32 x 4 trials, regimes R1/R2/R3, io cells, amplitudes, the four protocols HAB/SENS/COND/ANTIC, indices, criteria, alpha = 0.05/108 (kept for every family, conservative), 20000 permutations, analysis logic (analysis_slow.py is analysis.py with only the I/O generalised)
+seeds: network seed 1000 + substrate index; simulation seed 777 n + protocol index; slow-effect random stream seed + 99991 (separate, so the fast random numbers are common across all strengths); analysis rng 20261214
+pass_rule: present = mean index >= min_effect (0.03 PLV; 1 rad/s anticipation) AND one-sample p < alpha AND beats uncoupled null (p < alpha, Hedges g >= 0.5) AND substrate responds (transmission >= 0.03) [+ recovery for habituation, + beats CS-alone for association]; wiring_specific adds: beats shuffled null (p < alpha, g >= 0.5). Identical to battery-01.
+  Note: the uncoupled null carries the same slow effects, so a pass means 'coupled network + slow effects beats the same slow effects without coupling'.
+secondary (reported, no verdict): slow-minus-fast difference per cell against the battery-01 raw runs (same seeds), Plato vs random as in battery-01 (alpha 0.05/number of comparisons in that family)
+runs:
+  main: s = 1 (nominal), t_on 1800 s, regimes R1 R2 R3, 9 substrates (cube8 fire24 earth24 air48 random24-a..e), kinds real/uncoupled/shuffled  (81 jobs, 108 cells)
+  sweep: s in {0.3, 3, 10, 30, 100}; regime R2 with substrates [cube8 fire24 earth24 air48 random24-a b c] x 3 kinds; regimes R1 and R3 at s in {10, 100} same substrates. (Plato-vs-random pools random24-a..c)
+  warmup: R2, s = 10, substrates [cube8 fire24 earth24 random24-a], kinds real/uncoupled, t_on in {0, 300, 10800} s (1800 s is in the sweep)
+  sign: R2, s = 10, alphaT sign flipped (negative, the Stage 0 sign), same substrates/kinds as warmup, t_on 1800
+  ablation: R2, substrates [cube8 fire24 earth24 random24-a], kinds real/uncoupled, one component at a time (thermal, rail, da, thresh) at strength s_abl = the lowest swept s at which any cell is 'present' in the R2 sweep (main s=1 included); if none, s_abl = 100
+report: passes by behaviour and substrate, effect sizes (PLV or rad/s, Hedges g vs uncoupled), fire24 vs earth24, Plato vs random, lowest s at which each behaviour passes, which component drives it
+honesty: the model is a phase model with order-of-magnitude slow-effect couplings; most constants are guesses. A pass here says a classical mechanism of this size could produce the behaviour. A null here does not mean real hardware has no slow-effect behaviours.
