@@ -1,0 +1,23 @@
+# Effort ledger for the kl-tests (test 4). Written before any test data; pilot entries appended as they happen.
+design_constants_hand_set:   # chosen by reasoning, not tuned on any data
+  shared: [phase model and regimes from battery-01, eps sd 0.005, 16 individuals (32 for lesions), seeds]
+  test1: [Reber 1967 grammar, string length 3-9, substitution rule for ungrammatical strings, 5 tone detunings -8..+8 Hz, tone amplitude 80 rad/s, 250 ms tone + 50 ms gap, 1 s settle, 300 ms end window, readout features, ridge lambda 1, train/test split]
+  test2: [intervals 0.2/0.3/0.5 s, 12 intervals, 2 rules, 4 structure levels, pulse 100 ms at 250 rad/s, 500 ms end window]
+  test3: [single-link cuts and single-cell isolation, no renormalisation, 10 rewirings x 4 random lesions]
+  test5: [K 20/40/80/150, lock threshold PLV 0.95, 10 s settle + 5 s, 64 copies, 39 rewirings]
+parameters_tuned: []         # none; any later change is exploratory and logged here
+pilot_runs:
+  - id: P1
+    date: 2026-12-15
+    what: runtime check only - simulate_seq / simulate_free on random weights and zero frequency errors, seed 1, 300 steps; outputs discarded
+    used_to_change_design: no
+  - id: P2
+    date: 2026-12-15
+    what: analysis_kl.py run on fake random arrays (/tmp/klfake) to check the code runs; no simulation output involved
+    used_to_change_design: no
+  - id: C1
+    date: 2026-12-15
+    what: check_klsim.py, simulate_battery == bsim.simulate bitwise on a battery-01 config (cube8 shuffled, ANTIC)
+    used_to_change_design: no
+readout_budget:
+  per_cell: "ridge, (3 x n_cells features + 1) weights, fitted once on train rows + 1000 label-permutation refits for the chance null"

@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 battery/raw/
 battery/raw_slow/
+battery/raw_kl/
