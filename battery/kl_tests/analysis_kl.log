@@ -1,0 +1,5 @@
+families {'test1': 405, 'test2': 405, 'test3_plato': 960, 'test3_random': 960, 'test5': 72} global min q 0.03758995723683203
+test1 competent 0 / 54 zero-fit hits 0 / 81
+test2 competent 0 / 54 zero-fit hits 0 / 81
+test3 releases plato 0 random 0
+test5 multiples 20 form-specific 0 / 36

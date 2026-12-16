@@ -1,0 +1,141 @@
+multiples K40.0 fire24 real 3s
+multiples K40.0 fire24 uncoupled 3s
+multiples K80.0 fire24 real 3s
+multiples K20.0 air48 uncoupled 6s
+multiples K40.0 air48 uncoupled 6s
+multiples K20.0 air48 real 6s
+multiples K40.0 air48 real 6s
+multiples K80.0 fire24 uncoupled 3s
+multiples K150.0 fire24 real 2s
+multiples K80.0 air48 real 6s
+multiples K80.0 air48 uncoupled 6s
+multiples K150.0 fire24 uncoupled 3s
+multiples K20.0 cube8 real 1s
+multiples K20.0 cube8 uncoupled 1s
+multiples K20.0 earth24 real 3s
+multiples K20.0 earth24 uncoupled 3s
+multiples K20.0 cube8 shuffled 42s
+multiples K20.0 random24-b real 3s
+multiples K20.0 random24-b uncoupled 3s
+multiples K40.0 fire24 shuffled 148s
+multiples K80.0 fire24 shuffled 143s
+multiples K20.0 random24-c real 3s
+multiples K150.0 fire24 shuffled 139s
+multiples K20.0 random24-c uncoupled 3s
+multiples K20.0 random24-e real 3s
+multiples K20.0 random24-e uncoupled 3s
+multiples K40.0 earth24 real 3s
+multiples K40.0 earth24 uncoupled 3s
+multiples K20.0 earth24 shuffled 146s
+multiples K40.0 random24-a real 3s
+multiples K40.0 random24-a uncoupled 3s
+multiples K20.0 random24-b shuffled 147s
+multiples K40.0 random24-b real 3s
+multiples K40.0 random24-b uncoupled 3s
+multiples K20.0 random24-c shuffled 146s
+multiples K20.0 random24-e shuffled 145s
+multiples K40.0 random24-d real 3s
+multiples K40.0 random24-d uncoupled 3s
+multiples K80.0 random24-a real 3s
+multiples K40.0 earth24 shuffled 145s
+multiples K80.0 random24-a uncoupled 3s
+multiples K80.0 random24-b real 3s
+multiples K80.0 random24-b uncoupled 3s
+multiples K40.0 random24-a shuffled 145s
+multiples K80.0 random24-c real 3s
+multiples K80.0 random24-c uncoupled 3s
+multiples K40.0 random24-b shuffled 144s
+multiples K80.0 random24-d real 3s
+multiples K80.0 random24-d uncoupled 3s
+multiples K20.0 air48 shuffled 387s
+multiples K150.0 random24-a real 2s
+multiples K150.0 random24-a uncoupled 3s
+multiples K40.0 air48 shuffled 390s
+multiples K80.0 air48 shuffled 406s
+multiples K40.0 random24-d shuffled 141s
+multiples K80.0 random24-a shuffled 141s
+multiples K80.0 random24-b shuffled 141s
+multiples K80.0 random24-c shuffled 140s
+multiples K80.0 random24-d shuffled 139s
+multiples K150.0 random24-a shuffled 133s
+multiples K40.0 fire24 uncoupled 2s
+multiples K40.0 fire24 real 2s
+multiples K80.0 fire24 real 2s
+multiples K20.0 air48 real 6s
+multiples K20.0 air48 uncoupled 6s
+multiples K40.0 air48 real 6s
+multiples K40.0 air48 uncoupled 6s
+multiples K80.0 fire24 uncoupled 2s
+multiples K150.0 fire24 real 2s
+multiples K80.0 air48 real 5s
+multiples K80.0 air48 uncoupled 6s
+multiples K150.0 fire24 uncoupled 2s
+multiples K20.0 cube8 real 1s
+multiples K20.0 cube8 uncoupled 1s
+multiples K20.0 earth24 real 2s
+multiples K20.0 earth24 uncoupled 2s
+multiples K20.0 cube8 shuffled 38s
+multiples K20.0 random24-b real 2s
+multiples K20.0 random24-b uncoupled 2s
+multiples K40.0 fire24 shuffled 137s
+multiples K150.0 fire24 shuffled 127s
+multiples K80.0 fire24 shuffled 133s
+multiples K20.0 random24-c real 3s
+multiples K20.0 random24-c uncoupled 3s
+multiples K20.0 random24-e real 2s
+multiples K20.0 random24-e uncoupled 2s
+multiples K40.0 earth24 real 2s
+multiples K40.0 earth24 uncoupled 2s
+multiples K20.0 earth24 shuffled 133s
+multiples K40.0 random24-a real 2s
+multiples K40.0 random24-a uncoupled 2s
+multiples K20.0 random24-b shuffled 135s
+multiples K40.0 random24-b real 2s
+multiples K40.0 random24-b uncoupled 2s
+multiples K20.0 random24-c shuffled 136s
+multiples K40.0 random24-d real 2s
+multiples K20.0 random24-e shuffled 135s
+multiples K40.0 random24-d uncoupled 2s
+multiples K80.0 random24-a real 2s
+multiples K40.0 earth24 shuffled 135s
+multiples K80.0 random24-a uncoupled 2s
+multiples K80.0 random24-b real 2s
+multiples K40.0 random24-a shuffled 133s
+multiples K80.0 random24-b uncoupled 2s
+multiples K80.0 random24-c real 2s
+multiples K80.0 random24-c uncoupled 2s
+multiples K40.0 random24-b shuffled 134s
+multiples K80.0 random24-d real 2s
+multiples K80.0 random24-d uncoupled 2s
+multiples K40.0 air48 shuffled 395s
+multiples K150.0 random24-a real 2s
+multiples K150.0 random24-a uncoupled 2s
+multiples K80.0 air48 shuffled 398s
+multiples K40.0 random24-d shuffled 133s
+multiples K20.0 air48 shuffled 412s
+multiples K80.0 random24-a shuffled 132s
+multiples K80.0 random24-b shuffled 133s
+multiples K80.0 random24-c shuffled 130s
+multiples K80.0 random24-d shuffled 131s
+multiples K150.0 random24-a shuffled 125s
+hits to check: 20
+multiples comb (20.0, 'cube8') A_diff orig 0.0956 {'dt0.0005_euler': (True, 0.0791), 'dt0.001_heun': (True, 0.0893)} SURVIVED
+multiples comb (20.0, 'earth24') A_diff orig 0.063 {'dt0.0005_euler': (True, 0.0663), 'dt0.001_heun': (True, 0.062)} SURVIVED
+multiples comb (20.0, 'air48') A_diff orig 0.0925 {'dt0.0005_euler': (True, 0.0915), 'dt0.001_heun': (True, 0.0919)} SURVIVED
+multiples comb (20.0, 'random24-b') A_diff orig 0.0835 {'dt0.0005_euler': (True, 0.0859), 'dt0.001_heun': (True, 0.0834)} SURVIVED
+multiples comb (20.0, 'random24-c') A_diff orig 0.0542 {'dt0.0005_euler': (True, 0.0611), 'dt0.001_heun': (True, 0.0523)} SURVIVED
+multiples comb (20.0, 'random24-e') A_diff orig 0.0517 {'dt0.0005_euler': (True, 0.0512), 'dt0.001_heun': (False, 0.0494)} did not survive
+multiples comb (40.0, 'fire24') A_diff orig 0.0518 {'dt0.0005_euler': (False, 0.0479), 'dt0.001_heun': (False, 0.0499)} did not survive
+multiples comb (40.0, 'earth24') A_diff orig 0.0792 {'dt0.0005_euler': (True, 0.0804), 'dt0.001_heun': (True, 0.0765)} SURVIVED
+multiples comb (40.0, 'air48') A_diff orig 0.1202 {'dt0.0005_euler': (True, 0.1198), 'dt0.001_heun': (True, 0.1245)} SURVIVED
+multiples comb (40.0, 'random24-a') A_diff orig 0.0972 {'dt0.0005_euler': (True, 0.0958), 'dt0.001_heun': (True, 0.1005)} SURVIVED
+multiples comb (40.0, 'random24-b') A_diff orig 0.0689 {'dt0.0005_euler': (True, 0.0705), 'dt0.001_heun': (True, 0.0717)} SURVIVED
+multiples comb (40.0, 'random24-d') A_diff orig 0.0742 {'dt0.0005_euler': (True, 0.0749), 'dt0.001_heun': (True, 0.077)} SURVIVED
+multiples comb (80.0, 'fire24') A_diff orig 0.1139 {'dt0.0005_euler': (True, 0.1183), 'dt0.001_heun': (True, 0.1156)} SURVIVED
+multiples comb (80.0, 'air48') A_diff orig 0.0662 {'dt0.0005_euler': (True, 0.0738), 'dt0.001_heun': (True, 0.0735)} SURVIVED
+multiples comb (80.0, 'random24-a') A_diff orig 0.1048 {'dt0.0005_euler': (True, 0.1073), 'dt0.001_heun': (True, 0.1068)} SURVIVED
+multiples comb (80.0, 'random24-b') A_diff orig 0.0704 {'dt0.0005_euler': (True, 0.0744), 'dt0.001_heun': (True, 0.0736)} SURVIVED
+multiples comb (80.0, 'random24-c') A_diff orig 0.1552 {'dt0.0005_euler': (True, 0.1575), 'dt0.001_heun': (True, 0.1548)} SURVIVED
+multiples comb (80.0, 'random24-d') A_diff orig 0.1071 {'dt0.0005_euler': (True, 0.1034), 'dt0.001_heun': (True, 0.1125)} SURVIVED
+multiples comb (150.0, 'fire24') A_diff orig 0.0681 {'dt0.0005_euler': (True, 0.0677), 'dt0.001_heun': (True, 0.0681)} SURVIVED
+multiples comb (150.0, 'random24-a') A_diff orig 0.0582 {'dt0.0005_euler': (True, 0.0614), 'dt0.001_heun': (True, 0.0638)} SURVIVED

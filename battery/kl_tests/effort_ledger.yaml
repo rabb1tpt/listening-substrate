@@ -21,3 +21,7 @@ pilot_runs:
     used_to_change_design: no
 readout_budget:
   per_cell: "ridge, (3 x n_cells features + 1) weights, fitted once on train rows + 1000 label-permutation refits for the chance null"
+results_summary:
+  total_simulated_core_hours_main_runs: 9.8   # sum of per-run secs: grammar 1.1, density 1.7, lesion 6.1, multiples 0.9
+  readout_weights_per_cell: [25, 73, 145]      # depending on cell count 8/24/48
+  tuned_parameters: 0
